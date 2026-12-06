@@ -1,6 +1,6 @@
 # Railway Reservation System
 
-A lightweight desktop application built with **Python**, **Tkinter (`ttk`)**, and **SQLite3** for managing train searches, ticket bookings, passenger records, PNR-based cancellations, booking history, and admin train operations.
+A lightweight **Railway Reservation System** available as both a **Tkinter desktop application** (`main.py`) and a **Streamlit web application** (`streamlit_app.py`), sharing a unified **SQLite3** backend (`database.py`).
 
 ---
 
@@ -20,32 +20,47 @@ A lightweight desktop application built with **Python**, **Tkinter (`ttk`)**, an
 
 ```text
 RAILWAY RESERVATION SYSTEM/
-├── main.py          # Tkinter desktop UI and application controller
-├── database.py      # SQLite3 schema, seed data, transactions, and queries
-├── railway.db       # SQLite database (auto-created on first run)
-└── README.md        # Project documentation and usage guide
+├── main.py                  # Tkinter desktop UI
+├── streamlit_app.py         # Streamlit web entrypoint (for live deployment)
+├── app_pages/               # Streamlit multi-page modules
+├── .streamlit/config.toml   # Streamlit theme configuration
+├── database.py              # SQLite3 schema, seed data, transactions, and queries
+├── requirements.txt         # Dependencies for web deployment
+├── railway.db               # SQLite database (auto-created on first run)
+└── README.md                # Documentation and deployment instructions
 ```
 
 ---
 
-## Requirements
+## Running Locally
 
-- **Python 3.10+** (tested on Python 3.14.0)
-- **Built-in standard libraries only** (`tkinter`, `sqlite3`, `datetime`, `random`, `os`) — no external packages or `pip install` required.
+### 1. Desktop Application (Tkinter — zero external dependencies)
+```bash
+python main.py
+```
+
+### 2. Web Application (Streamlit)
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+On first launch, `railway.db` is created automatically and populated with **10 sample Indian Railways trains**.
 
 ---
 
-## Installation & Execution
+## Deploying Live on Streamlit Community Cloud
 
-1. Open a terminal in the project folder:
-   ```bash
-   cd "c:\Users\surbh\OneDrive\Documents\RAILWAY RESERVATION SYSTEM"
-   ```
-2. Run the application:
-   ```bash
-   python main.py
-   ```
-3. On first launch, `railway.db` is created automatically and populated with **10 sample Indian Railways trains**.
+1. Push this repository to GitHub (already linked to `surbhi-sharma4/Railway-reservation-system`).
+2. Visit [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **Create app** → **Deploy a public app from GitHub**.
+4. Select:
+   - **Repository:** `surbhi-sharma4/Railway-reservation-system`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+5. Click **Deploy!** to receive your live HTTPS web URL.
+
+*(Note: Streamlit Community Cloud uses ephemeral container storage, so data changes made on the free hosted instance reset whenever the app container restarts or redeploys.)*
 
 ---
 
